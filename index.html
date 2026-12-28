@@ -1477,3 +1477,57 @@ console.log("Racing game successfully loaded!");
 
 </body>
 </html>
+</body>
+<style>
+#pinLock {
+  position: fixed;
+  inset: 0;
+  z-index: 999999;
+  background: #101827;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  color: white;
+  font-family: Arial;
+}
+
+#pinLock input {
+  padding: 15px;
+  font-size: 24px;
+  width: 180px;
+  text-align: center;
+  border-radius: 10px;
+}
+
+#pinLock button {
+  padding: 14px 35px;
+  margin-top: 15px;
+  font-size: 20px;
+  background: #16c784;
+  border: none;
+  border-radius: 10px;
+}
+</style>
+
+<div id="pinLock">
+  <h1>🔒 GAME LOCKED</h1>
+  <p>Enter Your PIN</p>
+  <input id="gamePin" type="password"
+  maxlength="4" placeholder="Enter PIN">
+  <button onclick="unlockGame()">UNLOCK</button>
+  <p id="pinMessage"></p>
+</div>
+
+<script>
+function unlockGame() {
+  let pin = document.getElementById("gamePin").value;
+
+  if (pin === "6615") {
+    document.getElementById("pinLock").style.display = "none";
+  } else {
+    document.getElementById("pinMessage").innerText =
+      "Wrong PIN! Try Again";
+  }
+}
+</script>
